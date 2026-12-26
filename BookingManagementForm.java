@@ -115,14 +115,8 @@ public class BookingManagementForm extends JPanel
             return;
         }
 
-        guestLabel.setText(
-            selectedBooking.getGuest().getName() + " (" +
-            selectedBooking.getGuest().getCustomerId() + ")"
-        );
-
-        roomLabel.setText(
-            String.valueOf(selectedBooking.getRoom().getRoomNumber())
-        );
+        guestLabel.setText( selectedBooking.getGuest().getName() + " (" + selectedBooking.getGuest().getCustomerId() + ")");
+        roomLabel.setText(String.valueOf(selectedBooking.getRoom().getRoomNumber()));
 
         statusLabel.setText(selectedBooking.getStatus());
 
@@ -141,16 +135,13 @@ public class BookingManagementForm extends JPanel
 
         for (Room room : MainFrame.rooms)
         {
-            if (room.isAvailable() ||
-                room == selectedBooking.getRoom())
+            if (room.isAvailable() || room == selectedBooking.getRoom())
             {
                 roomBox.addItem(room.getRoomNumber());
             }
         }
 
-        roomBox.setSelectedItem(
-            selectedBooking.getRoom().getRoomNumber()
-        );
+        roomBox.setSelectedItem(selectedBooking.getRoom().getRoomNumber());
     }
 
     private boolean isReservable()
@@ -165,8 +156,7 @@ public class BookingManagementForm extends JPanel
 
         if (!status.equals("RESERVED"))
         {
-            JOptionPane.showMessageDialog(this,
-                "Only reserved bookings can be updated.");
+            JOptionPane.showMessageDialog(this,"Only reserved bookings can be updated.");
             return false;
         }
 
@@ -186,8 +176,7 @@ public class BookingManagementForm extends JPanel
 
         if (!outDate.after(inDate))
         {
-            JOptionPane.showMessageDialog(this,
-                "Check-out date must be after check-in date.");
+            JOptionPane.showMessageDialog(this,"Check-out date must be after check-in date.");
             return;
         }
 
@@ -203,8 +192,7 @@ public class BookingManagementForm extends JPanel
             }
         }
 
-        if (newRoom == null || 
-            (!newRoom.isAvailable() && newRoom != selectedBooking.getRoom()))
+        if (newRoom == null || (!newRoom.isAvailable() && newRoom != selectedBooking.getRoom()))
         {
             JOptionPane.showMessageDialog(this, "Selected room is unavailable.");
             refreshRoomList();
@@ -239,8 +227,7 @@ public class BookingManagementForm extends JPanel
 
         if (!selectedBooking.getStatus().equals("RESERVED"))
         {
-            JOptionPane.showMessageDialog(this,
-                "This booking cannot be checked in.");
+            JOptionPane.showMessageDialog(this,"This booking cannot be checked in.");
             return;
         }
 
@@ -264,15 +251,11 @@ public class BookingManagementForm extends JPanel
 
         if (!status.equals("RESERVED") && !status.equals("OCCUPIED"))
         {
-            JOptionPane.showMessageDialog(this,
-                "This booking cannot be cancelled.");
+            JOptionPane.showMessageDialog(this,"This booking cannot be cancelled.");
             return;
         }
 
-        int choice = JOptionPane.showConfirmDialog(this,
-            "Are you sure you want to cancel this booking?",
-            "Confirm Cancellation",
-            JOptionPane.YES_NO_OPTION);
+        int choice = JOptionPane.showConfirmDialog(this,"Are you sure you want to cancel this booking?","Confirm Cancellation",JOptionPane.YES_NO_OPTION);
 
         if (choice != JOptionPane.YES_OPTION)
             return;
@@ -296,8 +279,7 @@ public class BookingManagementForm extends JPanel
 
         if (!selectedBooking.getStatus().equals("OCCUPIED"))
         {
-            JOptionPane.showMessageDialog(this,
-                "Guest must check in before checking out.");
+            JOptionPane.showMessageDialog(this,"Guest must check in before checking out.");
             return;
         }
 
