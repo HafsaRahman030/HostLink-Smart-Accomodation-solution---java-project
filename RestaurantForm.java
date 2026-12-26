@@ -231,10 +231,7 @@ public class RestaurantForm extends JPanel
 
                     String food = foodChoices[i].getText();
 
-                    int price = Integer.parseInt(
-                        food.substring(food.lastIndexOf("-") + 1).trim()
-                    );
-
+                    int price = Integer.parseInt(food.substring(food.lastIndexOf("-") + 1).trim());
                     addedBill += price;
                     foodChoices[i].setSelected(false);
                 }
