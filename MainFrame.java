@@ -60,7 +60,7 @@ public class MainFrame extends JFrame
         tabs.setBackground(cream);
         tabs.setForeground(darkGreen);
 
-        // Booking subtabs
+        
         JTabbedPane bookingTabs = new JTabbedPane();
 
         bookingTabs.addTab("Room Reservation", new BookingForm());
