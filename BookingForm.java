@@ -137,8 +137,7 @@ public class BookingForm extends JPanel
 
         if (!outDate.after(inDate))
         {
-            JOptionPane.showMessageDialog(this,
-                "Check-out date must be after check-in date.");
+            JOptionPane.showMessageDialog(this,"Check-out date must be after check-in date.");
             return;
         }
 
@@ -163,9 +162,7 @@ public class BookingForm extends JPanel
 
         Guest guest = new Guest(id, name, phone);
 
-        Booking booking = new Booking(
-            nextBookingId(), guest, selectedRoom, inDate, outDate
-        );
+        Booking booking = new Booking(nextBookingId(), guest, selectedRoom, inDate, outDate );
 
         booking.setStatus("RESERVED");
         selectedRoom.setAvailable(false);
@@ -178,8 +175,7 @@ public class BookingForm extends JPanel
         if (MainFrame.recordsForm != null)
             MainFrame.recordsForm.refreshRecords();
 
-        JOptionPane.showMessageDialog(this,
-            "Reservation successful!\nBooking ID: " + booking.getBookingId());
+        JOptionPane.showMessageDialog(this,"Reservation successful!\nBooking ID: " + booking.getBookingId());
 
         idField.setText("");
         nameField.setText("");
@@ -195,16 +191,14 @@ public class BookingForm extends JPanel
         {
             try
             {
-                int number = Integer.parseInt(
-                    booking.getBookingId().replace("B", "")
-                );
+                int number = Integer.parseInt(booking.getBookingId().replace("B", ""));
 
                 if (number > highest)
                     highest = number;
             }
             catch (Exception e)
             {
-                // Ignore IDs that do not follow the expected format.
+                // Ignores ID that do not follow the expected format.
             }
         }
 
