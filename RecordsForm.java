@@ -38,10 +38,8 @@ public class RecordsForm extends JPanel
         JTable recordsTable = new JTable(tableModel);
         recordsTable.setFont(new Font("Arial", Font.PLAIN, 14));
         recordsTable.setRowHeight(30);
-        recordsTable.getTableHeader().setFont(
-                new Font("Arial", Font.BOLD, 14));
-        recordsTable.getTableHeader().setBackground(
-                new Color(30, 75, 55));
+        recordsTable.getTableHeader().setFont(new Font("Arial", Font.BOLD, 14));
+        recordsTable.getTableHeader().setBackground(new Color(30, 75, 55));
         recordsTable.getTableHeader().setForeground(Color.WHITE);
         recordsTable.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
@@ -71,8 +69,7 @@ public class RecordsForm extends JPanel
                 Date start = format.parse(format.format(in));
                 Date end = format.parse(format.format(out));
 
-                long nights = (end.getTime() - start.getTime())
-                        / (24L * 60 * 60 * 1000);
+                long nights = (end.getTime() - start.getTime()) / (24L * 60 * 60 * 1000);
 
                 double roomCharge = booking.getRoom().getPrice() * nights;
                 double foodBill = booking.getFoodBill();
