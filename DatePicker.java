@@ -30,8 +30,7 @@ public class DatePicker extends JPanel
 
     private String getFormattedDate()
     {
-        java.text.SimpleDateFormat format =
-                new java.text.SimpleDateFormat("dd-MM-yyyy");
+        java.text.SimpleDateFormat format = new java.text.SimpleDateFormat("dd-MM-yyyy");
 
         return format.format(selectedDate);
     }
@@ -42,12 +41,7 @@ public class DatePicker extends JPanel
 
         Window window = SwingUtilities.getWindowAncestor(this);
 
-        calendarDialog = new JDialog(
-                window,
-                "Select Date",
-                Dialog.ModalityType.APPLICATION_MODAL
-        );
-
+        calendarDialog = new JDialog( window,"Select Date", Dialog.ModalityType.APPLICATION_MODAL );
         calendarDialog.setSize(420, 400);
         calendarDialog.setLocationRelativeTo(this);
         calendarDialog.setLayout(new BorderLayout(10, 10));
@@ -66,9 +60,7 @@ public class DatePicker extends JPanel
 
         daysPanel = new JPanel(new GridLayout(7, 7, 5, 5));
 
-        daysPanel.setBorder(
-                BorderFactory.createEmptyBorder(15, 15, 15, 15)
-        );
+        daysPanel.setBorder( BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
         JPanel bottomPanel = new JPanel();
 
@@ -106,8 +98,7 @@ public class DatePicker extends JPanel
     {
         daysPanel.removeAll();
 
-        java.text.SimpleDateFormat monthFormat =
-                new java.text.SimpleDateFormat("MMMM yyyy");
+        java.text.SimpleDateFormat monthFormat = new java.text.SimpleDateFormat("MMMM yyyy");
 
         monthLabel.setText(monthFormat.format(calendar.getTime()));
 
@@ -139,9 +130,7 @@ public class DatePicker extends JPanel
         {
             int selectedDay = day;
 
-            JButton dayButton = new JButton(
-                    String.valueOf(selectedDay)
-            );
+            JButton dayButton = new JButton(String.valueOf(selectedDay));
 
             dayButton.setFont(new Font("Arial", Font.PLAIN, 14));
             dayButton.setMargin(new Insets(2, 2, 2, 2));
